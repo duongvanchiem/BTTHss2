@@ -1,0 +1,14 @@
+CREATE TABLE BOOK (
+    id_book CHAR(5) PRIMARY KEY,
+    book_name VARCHAR(200) NOT NULL,
+    quantity INT CHECK (SoLuong >= 0),
+    price DECIMAL(10,2) DEFAULT 5000
+);
+ALTER TABLE BOOK
+ADD NgayNhap DATE;
+CREATE TABLE BORROW_BOOKS (
+    id_borrow INT AUTO_INCREMENT PRIMARY KEY,
+    id_book CHAR(5),
+    date_borrow DATE DEFAULT CURRENT_DATE,
+    FOREIGN KEY (MaSach) REFERENCES BOOK(MaSach)
+);
